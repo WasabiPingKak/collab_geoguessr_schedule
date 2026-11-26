@@ -31,7 +31,7 @@
         合作紀錄
       </button>
       <button role="tab" id="tab-calendar" aria-controls="panel-calendar" data-tab="calendar">
-        可約時間
+        <span class="js-cal-label">可約時間 2026-12</span>
       </button>
     </nav>
 
@@ -375,17 +375,45 @@
         hidden
       >
         <div class="panel-head">
-          <h2>可約時間</h2>
+          <h2 class="js-cal-label">可約時間 2026-12</h2>
           <p>
-            每天分成<strong>下午</strong>和<strong>晚上</strong>兩個時段，綠色的時段都可以約，劃掉的就是那個時段不行。挑好日期後，用
-            <a href="#contact" data-goto="plan">Discord 或 Email</a> 跟我說一聲就可以了。
+            每天分成<strong>下午</strong>和<strong>晚上</strong>兩個時段，綠色的時段都可以約，劃掉的就是那個時段不行。
           </p>
         </div>
 
-        <div class="legend">
-          <span><i class="pill open">下午</i>可以約</span>
-          <span><i class="pill shut">晚上</i>不可約</span>
+        <div class="booking-note">
+          <p>
+            <strong>目前沒有開放線上表單。</strong>想約的話，請直接透過下面的聯絡方式找我，我會直接跟你確認時間。
+          </p>
+          <ul>
+            <li><span class="k">Discord</span><code>wasabi_pingkak</code></li>
+            <li>
+              <span class="k">Email</span
+              ><a href="mailto:wasabi.pingkak@gmail.com">wasabi.pingkak@gmail.com</a>
+            </li>
+            <li>
+              <span class="k">X</span
+              ><a href="https://x.com/wasabi_pingkak" target="_blank" rel="noopener"
+                >@wasabi_pingkak</a
+              ><small>私訊可能漏看，建議優先用前兩者</small>
+            </li>
+          </ul>
         </div>
+
+        <dl class="legend">
+          <div>
+            <dt>可以約</dt>
+            <dd><i class="pill open">下午</i><i class="pill open">晚上</i></dd>
+          </div>
+          <div>
+            <dt>不可約</dt>
+            <dd><i class="pill shut">下午</i><i class="pill shut">晚上</i></dd>
+          </div>
+          <div>
+            <dt>已過</dt>
+            <dd><i class="swatch-past" aria-hidden="true"></i></dd>
+          </div>
+        </dl>
 
         <p class="morning">
           ☀️ 早上我起不來，所以預設不開放。真的想約早上的話，私訊討論看看也可以。

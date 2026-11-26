@@ -218,6 +218,11 @@
       const [y, m] = ym.split("-").map(Number);
       return `${y}-${pad(m)}-${pad(new Date(y, m, 0).getDate())}` >= today;
     });
+    // 分頁與標題帶上開放的月份，例如「可約時間 2026-12」或「可約時間 2026-12～2027-01」
+    const range = months.length > 1 ? `${months[0]}～${months[months.length - 1]}` : months[0];
+    document.querySelectorAll(".js-cal-label").forEach((n) => {
+      n.textContent = range ? `可約時間 ${range}` : "可約時間";
+    });
     if (!months.length) {
       root.appendChild(
         el("p", { class: "empty", text: "目前還沒有開放下一個月的時段，想約的話直接私訊我吧！" })
