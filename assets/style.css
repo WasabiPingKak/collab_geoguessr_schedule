@@ -188,6 +188,108 @@ footer {
 .prose {
   max-width: 760px;
   margin: 0 auto;
+  min-width: 0;
+}
+
+/* ---------- 章節導覽 ---------- */
+
+.toc {
+  margin: 0 0 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.toc summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0 16px 14px;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+
+.toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 5px 12px;
+  border-left: 3px solid transparent;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.toc .toc-part a {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toc .toc-part:first-child a {
+  margin-top: 0;
+}
+
+.toc .toc-sec a {
+  padding-left: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc a:hover {
+  color: var(--navy);
+}
+
+.toc a.active {
+  border-left-color: var(--leaf);
+  color: var(--leaf-dark);
+  font-weight: 700;
+}
+
+@media (min-width: 1000px) {
+  main:has(#panel-plan:not([hidden])) {
+    max-width: 1100px;
+  }
+
+  .plan:not([hidden]) {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--tabs-h) + 24px);
+    max-height: calc(100vh - var(--tabs-h) - 48px);
+    overflow-y: auto;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .toc summary {
+    padding: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc ol {
+    margin: 0;
+  }
 }
 
 .prose .part {

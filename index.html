@@ -37,7 +37,14 @@
 
     <main>
       <!-- ========== 企劃說明 ========== -->
-      <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="panel prose">
+      <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="panel plan">
+        <nav class="toc" aria-label="章節導覽">
+          <details open>
+            <summary>章節導覽</summary>
+            <ol id="toc-list"></ol>
+          </details>
+        </nav>
+        <div class="prose">
         <h2 class="part">第一部分｜企劃摘要</h2>
 
         <article>
@@ -355,6 +362,7 @@
             </p>
           </div>
         </article>
+        </div>
       </section>
 
       <!-- ========== 合作紀錄 ========== -->
