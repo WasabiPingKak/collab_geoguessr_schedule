@@ -7,6 +7,8 @@
 
   /* ---------- 分頁切換 ---------- */
 
+  let tocSpy = null;
+
   function showTab(name, scrollTarget) {
     TABS.forEach((t) => {
       const on = t === name;
@@ -15,6 +17,7 @@
       btn.setAttribute("aria-selected", on ? "true" : "false");
       btn.tabIndex = on ? 0 : -1;
     });
+    if (tocSpy) requestAnimationFrame(tocSpy);
     if (scrollTarget) {
       scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -232,6 +235,86 @@
     months.forEach((ym) => root.appendChild(renderMonth(ym, cfg, today)));
   }
 
+  /* ---------- 企劃頁章節導覽 ---------- */
+
+  const WIDE = window.matchMedia("(min-width: 1000px)");
+
+  function buildToc() {
+    const list = document.getElementById("toc-list");
+    const details = list.closest("details");
+    const prose = document.querySelector("#panel-plan .prose");
+    const entries = [];
+    let partNo = 0;
+
+    prose.querySelectorAll(":scope > .part, :scope > article").forEach((node) => {
+      let label;
+      let level;
+      if (node.classList.contains("part")) {
+        partNo++;
+        node.id = node.id || "part-" + partNo;
+        label = node.textContent.trim();
+        level = 1;
+      } else {
+        const h3 = node.querySelector("h3");
+        const no = h3.querySelector(".no");
+        node.id = node.id || "s" + (no ? no.textContent.trim() : entries.length);
+        label = no
+          ? `${no.textContent.trim()}｜${h3.textContent.replace(no.textContent, "").trim()}`
+          : h3.textContent.trim();
+        level = 2;
+      }
+      const a = el("a", { href: "#" + node.id, text: label });
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.replaceState(null, "", "#" + node.id);
+        node.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (!WIDE.matches) details.open = false;
+      });
+      list.appendChild(el("li", { class: level === 1 ? "toc-part" : "toc-sec" }, [a]));
+      entries.push({ node, a });
+    });
+
+    // 桌機版導覽一直展開，手機版預設收起
+    const syncOpen = () => (details.open = WIDE.matches);
+    syncOpen();
+    WIDE.addEventListener("change", syncOpen);
+
+    // 捲動時標出目前讀到的章節
+    let ticking = false;
+    function spy() {
+      ticking = false;
+      if (document.getElementById("panel-plan").hidden) return;
+      const line = document.querySelector(".tabs").offsetHeight + 32;
+      let current = entries[0];
+      for (const it of entries) {
+        if (it.node.getBoundingClientRect().top - line <= 0) current = it;
+        else break;
+      }
+      entries.forEach((it) => it.a.classList.toggle("active", it === current));
+      // 側欄可以捲動時，讓目前章節保持在看得到的位置
+      if (WIDE.matches && current) {
+        const box = list.parentElement.parentElement;
+        const r = current.a.getBoundingClientRect();
+        const b = box.getBoundingClientRect();
+        if (r.top < b.top || r.bottom > b.bottom) {
+          box.scrollTop += r.top - b.top - b.height / 2;
+        }
+      }
+    }
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(spy);
+        }
+      },
+      { passive: true }
+    );
+    spy();
+    return spy;
+  }
+
   /* ---------- 其他連結 ---------- */
 
   document.querySelectorAll("[data-goto]").forEach((a) => {
@@ -245,5 +328,6 @@
 
   renderCollabs();
   renderCalendar();
+  tocSpy = buildToc();
   route();
 })();
