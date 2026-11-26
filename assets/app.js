@@ -7,7 +7,7 @@
 
   /* ---------- 分頁切換 ---------- */
 
-  let tocSpy = null;
+  const navSpies = [];
 
   function showTab(name, scrollTarget) {
     TABS.forEach((t) => {
@@ -17,7 +17,7 @@
       btn.setAttribute("aria-selected", on ? "true" : "false");
       btn.tabIndex = on ? 0 : -1;
     });
-    if (tocSpy) requestAnimationFrame(tocSpy);
+    navSpies.forEach((fn) => requestAnimationFrame(fn));
     if (scrollTarget) {
       scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -80,9 +80,27 @@
     const items = [...(window.COLLABS || [])].sort((a, b) => b.date.localeCompare(a.date));
     if (!items.length) {
       list.appendChild(el("p", { class: "empty", text: "還沒有合作紀錄，歡迎成為第一位！" }));
-      return;
+      return [];
     }
+    const navItems = [];
+    let group = null;
+    let groupYm = "";
     items.forEach((c, i) => {
+      const ym = c.date.slice(0, 7);
+      if (ym !== groupYm) {
+        groupYm = ym;
+        const [gy, gm] = ym.split("-").map(Number);
+        const count = items.filter((x) => x.date.startsWith(ym)).length;
+        const title = `${gy} 年 ${gm} 月`;
+        group = el("section", { class: "collab-month", id: "m-" + ym }, [
+          el("h3", { class: "collab-month-head" }, [
+            el("span", { text: title }),
+            el("small", { text: `${count} 場` }),
+          ]),
+        ]);
+        list.appendChild(group);
+        navItems.push({ node: group, label: `${title}（${count}）`, level: 1 });
+      }
       const isTwitch = c.platform === "twitch";
       const watchUrl = isTwitch
         ? "https://www.twitch.tv/videos/" + c.videoId
@@ -142,8 +160,15 @@
         }),
       ]);
 
-      list.appendChild(el("article", { class: "collab" }, [player, meta]));
+      const card = el("article", { class: "collab", id: `c-${c.date}-${c.videoId}` }, [
+        player,
+        meta,
+      ]);
+      group.appendChild(card);
+      const [, cm, cd] = c.date.split("-").map(Number);
+      navItems.push({ node: card, label: `${cm}/${cd} ${c.name}`, level: 2 });
     });
+    return navItems;
   }
 
   /* ---------- 可約時間 ---------- */
@@ -262,30 +287,15 @@
 
   const WIDE = window.matchMedia("(min-width: 1000px)");
 
-  function buildToc() {
-    const list = document.getElementById("toc-list");
+  // 共用側欄導覽：items = [{ node, label, level }]，level 1 為分組、2 為項目
+  function setupSideNav(panelId, items) {
+    const panel = document.getElementById(panelId);
+    const list = panel.querySelector(".toc ol");
     const details = list.closest("details");
-    const prose = document.querySelector("#panel-plan .prose");
+    const box = list.closest(".toc");
     const entries = [];
-    let partNo = 0;
 
-    prose.querySelectorAll(":scope > .part, :scope > article").forEach((node) => {
-      let label;
-      let level;
-      if (node.classList.contains("part")) {
-        partNo++;
-        node.id = node.id || "part-" + partNo;
-        label = node.textContent.trim();
-        level = 1;
-      } else {
-        const h3 = node.querySelector("h3");
-        const no = h3.querySelector(".no");
-        node.id = node.id || "s" + (no ? no.textContent.trim() : entries.length);
-        label = no
-          ? `${no.textContent.trim()}｜${h3.textContent.replace(no.textContent, "").trim()}`
-          : h3.textContent.trim();
-        level = 2;
-      }
+    items.forEach(({ node, label, level }) => {
       const a = el("a", { href: "#" + node.id, text: label });
       a.addEventListener("click", (e) => {
         e.preventDefault();
@@ -302,11 +312,11 @@
     syncOpen();
     WIDE.addEventListener("change", syncOpen);
 
-    // 捲動時標出目前讀到的章節
+    // 捲動時標出目前所在的位置
     let ticking = false;
     function spy() {
       ticking = false;
-      if (document.getElementById("panel-plan").hidden) return;
+      if (panel.hidden || !entries.length) return;
       const line = document.querySelector(".tabs").offsetHeight + 32;
       let current = entries[0];
       for (const it of entries) {
@@ -314,9 +324,8 @@
         else break;
       }
       entries.forEach((it) => it.a.classList.toggle("active", it === current));
-      // 側欄可以捲動時，讓目前章節保持在看得到的位置
-      if (WIDE.matches && current) {
-        const box = list.parentElement.parentElement;
+      // 側欄可以捲動時，讓目前項目保持在看得到的位置
+      if (WIDE.matches) {
         const r = current.a.getBoundingClientRect();
         const b = box.getBoundingClientRect();
         if (r.top < b.top || r.bottom > b.bottom) {
@@ -338,6 +347,28 @@
     return spy;
   }
 
+  function buildPlanToc() {
+    const prose = document.querySelector("#panel-plan .prose");
+    const items = [];
+    let partNo = 0;
+    prose.querySelectorAll(":scope > .part, :scope > article").forEach((node) => {
+      if (node.classList.contains("part")) {
+        partNo++;
+        node.id = node.id || "part-" + partNo;
+        items.push({ node, label: node.textContent.trim(), level: 1 });
+        return;
+      }
+      const h3 = node.querySelector("h3");
+      const no = h3.querySelector(".no");
+      node.id = node.id || "s" + (no ? no.textContent.trim() : items.length);
+      const label = no
+        ? `${no.textContent.trim()}｜${h3.textContent.replace(no.textContent, "").trim()}`
+        : h3.textContent.trim();
+      items.push({ node, label, level: 2 });
+    });
+    return setupSideNav("panel-plan", items);
+  }
+
   /* ---------- 其他連結 ---------- */
 
   document.querySelectorAll("[data-goto]").forEach((a) => {
@@ -349,8 +380,8 @@
     });
   });
 
-  renderCollabs();
+  const collabNav = renderCollabs();
   renderCalendar();
-  tocSpy = buildToc();
+  navSpies.push(buildPlanToc(), setupSideNav("panel-collabs", collabNav));
   route();
 })();

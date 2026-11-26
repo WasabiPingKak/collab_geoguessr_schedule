@@ -252,11 +252,11 @@ footer {
 }
 
 @media (min-width: 1000px) {
-  main:has(#panel-plan:not([hidden])) {
+  main:has(.with-nav:not([hidden])) {
     max-width: 1100px;
   }
 
-  .plan:not([hidden]) {
+  .with-nav:not([hidden]) {
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 48px;
@@ -569,9 +569,35 @@ footer {
 
 /* ---------- 合作紀錄 ---------- */
 
+.collab-body {
+  min-width: 0;
+}
+
 .collab-list {
   display: grid;
+  gap: 32px;
+}
+
+.collab-month {
+  display: grid;
   gap: 20px;
+}
+
+.collab-month-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--sage);
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.collab-month-head small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--leaf-dark);
 }
 
 .collab {
