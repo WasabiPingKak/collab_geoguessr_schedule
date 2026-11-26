@@ -1,0 +1,6 @@
+# 原始資料不公開
+*.docx
+~$*
+/*.html
+!/index.html
+.claude/
