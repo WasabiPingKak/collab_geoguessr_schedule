@@ -1,5 +1,7 @@
 # GeoGuessr 聯動企劃網站
 
+🔗 **網站：https://wasabipingkak.github.io/collab_geoguessr_schedule/**
+
 《今天開始當地理偵探》GeoGuessr Vtuber 聯動企劃的靜態網站，部署在 GitHub Pages。
 
 三個分頁（網址可以直接帶 hash 分享）：
@@ -24,7 +26,7 @@ data/schedule.js    ← 可約時間設定
 
 ## 新增合作紀錄
 
-在 `data/collabs.js` 加一筆：
+在 `data/collabs.js` 加一筆（YouTube）：
 
 ```js
 {
@@ -37,6 +39,10 @@ data/schedule.js    ← 可約時間設定
 ```
 
 順序不用管，網站會自動把最新的排最上面，並標上「最新」。
+
+Twitch 存檔另外加上 `platform: "twitch"` 與 `thumbnail`（縮圖網址），`videoId` 填
+`twitch.tv/videos/` 後面的數字。卡片會自動附上「備份到 YouTube 後會換連結」的說明。
+Twitch 播放器只能在網站網域下嵌入，直接開本機檔案時會改成另開 Twitch 分頁。
 
 ## 標記不可約的時段
 

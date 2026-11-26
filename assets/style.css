@@ -677,6 +677,31 @@ button.player:focus-visible {
   font-weight: 700;
 }
 
+.platform {
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.platform.twitch {
+  background: #efe5ff;
+  color: #6a2fd6;
+}
+
+.player.twitch {
+  background-color: #2b1650;
+}
+
+.vnote {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #f6f1ff;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #5b3a99;
+}
+
 .meta h3 {
   margin: 4px 0 6px;
   font-size: 20px;
