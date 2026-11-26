@@ -83,19 +83,33 @@
       return;
     }
     items.forEach((c, i) => {
+      const isTwitch = c.platform === "twitch";
+      const watchUrl = isTwitch
+        ? "https://www.twitch.tv/videos/" + c.videoId
+        : "https://www.youtube.com/watch?v=" + c.videoId;
+      const thumb = c.thumbnail || (isTwitch ? "" : `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg`);
+
       const player = el("button", {
-        class: "player",
+        class: "player" + (isTwitch ? " twitch" : ""),
         type: "button",
         "aria-label": "播放：" + c.title,
       });
-      player.style.backgroundImage = `url(https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg)`;
+      if (thumb) player.style.backgroundImage = `url(${thumb})`;
       player.appendChild(el("span", { class: "play", "aria-hidden": "true" }));
       player.addEventListener("click", () => {
+        // Twitch 播放器規定要帶上網站網域，直接開檔案（沒有網域）時改成另開分頁
+        if (isTwitch && !location.hostname) {
+          window.open(watchUrl, "_blank", "noopener");
+          return;
+        }
+        const src = isTwitch
+          ? `https://player.twitch.tv/?video=${c.videoId}&parent=${location.hostname}&autoplay=true`
+          : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&rel=0`;
         const frame = el("iframe", {
-          src: `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&rel=0`,
+          src,
           title: c.title,
           allow:
-            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen",
           allowfullscreen: "",
         });
         player.replaceWith(el("div", { class: "player" }, [frame]));
@@ -104,18 +118,27 @@
       const meta = el("div", { class: "meta" }, [
         el("div", { class: "row" }, [
           el("time", { datetime: c.date, text: fmtDate(c.date) }),
+          ...(isTwitch ? [el("span", { class: "platform twitch", text: "Twitch" })] : []),
           ...(i === 0 ? [el("span", { class: "new", text: "最新" })] : []),
         ]),
         el("h3", {}, [
           el("a", { href: c.channel, target: "_blank", rel: "noopener", text: c.name }),
         ]),
         el("p", { class: "vtitle", text: c.title }),
+        ...(isTwitch
+          ? [
+              el("p", {
+                class: "vnote",
+                text: "目前是 Twitch 直播存檔，主播備份到 YouTube 後會換成 YouTube 連結。",
+              }),
+            ]
+          : []),
         el("a", {
           class: "yt",
-          href: "https://www.youtube.com/watch?v=" + c.videoId,
+          href: watchUrl,
           target: "_blank",
           rel: "noopener",
-          text: "到 YouTube 觀看 ↗",
+          text: isTwitch ? "到 Twitch 觀看 ↗" : "到 YouTube 觀看 ↗",
         }),
       ]);
 
