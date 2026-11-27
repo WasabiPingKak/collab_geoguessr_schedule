@@ -187,7 +187,8 @@
 
   const STATE_TEXT = { open: "可以約", shut: "不可約", past: "已過" };
 
-  function renderMonth(ym, cfg, today) {
+  // updated：最後更新時間的文字，只放在第一個月份的摘要下面
+  function renderMonth(ym, cfg, today, updated) {
     const [y, m] = ym.split("-").map(Number);
     const first = new Date(y, m - 1, 1).getDay();
     const days = new Date(y, m, 0).getDate();
@@ -256,7 +257,10 @@
     return el("section", { class: "month" }, [
       el("header", { class: "month-head" }, [
         el("h3", { text: `${y} 年 ${m} 月` }),
-        el("p", { class: "summary", text: summary }),
+        el("div", { class: "month-meta" }, [
+          el("p", { class: "summary", text: summary }),
+          ...(updated ? [el("p", { class: "updated", text: updated })] : []),
+        ]),
       ]),
       grid,
     ]);
@@ -276,19 +280,17 @@
     document.querySelectorAll(".js-cal-label").forEach((n) => {
       n.textContent = range ? `可約時間 ${range}` : "可約時間";
     });
-    // 最後更新時間，例如「最後更新：2026/11/27 22:26」
-    const updated = document.querySelector(".js-cal-updated");
-    if (updated && cfg.updatedAt) {
-      updated.textContent = `最後更新：${cfg.updatedAt.replace(/-/g, "/")}`;
-      updated.hidden = false;
-    }
     if (!months.length) {
       root.appendChild(
         el("p", { class: "empty", text: "目前還沒有開放下一個月的時段，想約的話直接私訊我吧！" })
       );
       return;
     }
-    months.forEach((ym) => root.appendChild(renderMonth(ym, cfg, today)));
+    // 最後更新時間，例如「最後更新：2026/11/27 22:26」
+    const updated = cfg.updatedAt ? `最後更新：${cfg.updatedAt.replace(/-/g, "/")}` : "";
+    months.forEach((ym, i) =>
+      root.appendChild(renderMonth(ym, cfg, today, i === 0 ? updated : ""))
+    );
   }
 
   /* ---------- 企劃頁章節導覽 ---------- */
