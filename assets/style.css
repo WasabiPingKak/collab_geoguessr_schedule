@@ -175,14 +175,6 @@ main {
   color: var(--muted);
 }
 
-.panel-head p:has(+ .updated:not([hidden])) {
-  margin-bottom: 6px;
-}
-
-.panel-head .updated {
-  font-size: 13px;
-}
-
 footer {
   text-align: center;
   padding: 24px;
@@ -864,10 +856,20 @@ button.player:focus-visible {
   color: var(--navy);
 }
 
+.month-meta {
+  text-align: right;
+}
+
 .summary {
   margin: 0;
   font-weight: 700;
   color: var(--leaf-dark);
+}
+
+.month-meta .updated {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .cal-grid {
@@ -1042,6 +1044,10 @@ button.player:focus-visible {
 /* ---------- RWD ---------- */
 
 @media (max-width: 720px) {
+  .month-meta {
+    text-align: left;
+  }
+
   .collab {
     grid-template-columns: 1fr;
     gap: 12px;
