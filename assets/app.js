@@ -221,6 +221,8 @@
       ]);
 
       const cell = el("div", { class: dayClass, role: "gridcell" }, [head]);
+      const note = (cfg.notes || {})[iso];
+      if (note) cell.appendChild(el("span", { class: "dtag", text: note }));
 
       if (isPast) {
         cell.appendChild(el("p", { class: "dnote", text: "已過" }));

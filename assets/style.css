@@ -969,6 +969,24 @@ button.player:focus-visible {
   color: var(--muted);
 }
 
+/* 日期註記（節日等），只是提示 */
+.dtag {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fbe3dc;
+  color: var(--weekend);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.day.past .dtag {
+  background: #e2e4e8;
+  color: #8a909c;
+}
+
 .dnote {
   margin: auto 0 0;
   font-size: 13px;
@@ -1066,6 +1084,11 @@ button.player:focus-visible {
 
   .dnote {
     margin: 0;
+  }
+
+  .dtag {
+    margin: 0;
+    align-self: center;
   }
 
   .pills {
