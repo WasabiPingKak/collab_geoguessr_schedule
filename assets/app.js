@@ -296,18 +296,28 @@
     const details = list.closest("details");
     const box = list.closest(".toc");
     const entries = [];
+    // 最後幾項下面內容不夠，捲到底也碰不到判斷線，所以記住使用者點的是哪一項
+    let picked = null;
 
     items.forEach(({ node, label, level }) => {
       const a = el("a", { href: "#" + node.id, text: label });
+      const entry = { node, a };
       a.addEventListener("click", (e) => {
         e.preventDefault();
         history.replaceState(null, "", "#" + node.id);
         node.scrollIntoView({ behavior: "smooth", block: "start" });
         if (!WIDE.matches) details.open = false;
+        picked = entry;
+        spy();
       });
       list.appendChild(el("li", { class: level === 1 ? "toc-part" : "toc-sec" }, [a]));
-      entries.push({ node, a });
+      entries.push(entry);
     });
+
+    // 使用者自己捲動時，改回依位置判斷
+    ["wheel", "touchstart", "keydown"].forEach((t) =>
+      window.addEventListener(t, () => (picked = null), { passive: true })
+    );
 
     // 桌機版導覽一直展開，手機版預設收起
     const syncOpen = () => (details.open = WIDE.matches);
@@ -324,6 +334,13 @@
       for (const it of entries) {
         if (it.node.getBoundingClientRect().top - line <= 0) current = it;
         else break;
+      }
+      // 捲到底時，點過的項目優先，沒點過就標最後一項
+      const root = document.documentElement;
+      if (root.scrollTop + window.innerHeight >= root.scrollHeight - 2) {
+        current = picked && entries.indexOf(picked) >= entries.indexOf(current)
+          ? picked
+          : entries[entries.length - 1];
       }
       entries.forEach((it) => it.a.classList.toggle("active", it === current));
       // 側欄可以捲動時，讓目前項目保持在看得到的位置
