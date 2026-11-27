@@ -175,6 +175,14 @@ main {
   color: var(--muted);
 }
 
+.panel-head p:has(+ .updated:not([hidden])) {
+  margin-bottom: 6px;
+}
+
+.panel-head .updated {
+  font-size: 13px;
+}
+
 footer {
   text-align: center;
   padding: 24px;

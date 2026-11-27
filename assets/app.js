@@ -276,6 +276,12 @@
     document.querySelectorAll(".js-cal-label").forEach((n) => {
       n.textContent = range ? `可約時間 ${range}` : "可約時間";
     });
+    // 最後更新時間，例如「最後更新：2026/11/27 22:26」
+    const updated = document.querySelector(".js-cal-updated");
+    if (updated && cfg.updatedAt) {
+      updated.textContent = `最後更新：${cfg.updatedAt.replace(/-/g, "/")}`;
+      updated.hidden = false;
+    }
     if (!months.length) {
       root.appendChild(
         el("p", { class: "empty", text: "目前還沒有開放下一個月的時段，想約的話直接私訊我吧！" })
