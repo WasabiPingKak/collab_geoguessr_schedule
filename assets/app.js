@@ -171,6 +171,77 @@
     return navItems;
   }
 
+  /* ---------- 本月聯動月曆 ---------- */
+
+  const PLATFORM_NAME = { youtube: "YouTube", twitch: "Twitch" };
+
+  // 桌機顯示月曆，手機顯示清單（兩種都先畫好，由 CSS 決定顯示哪一個）
+  function renderMonthCal() {
+    const data = window.COLLAB_CALENDAR;
+    const section = document.getElementById("month-cal");
+    if (!data || !window.CollabCalendar) return [];
+    const { year: y, month: m } = data;
+    const events = (data.events || [])
+      .filter((ev) => ev.date.startsWith(`${y}-${pad(m)}`))
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const root = window.CollabCalendar.render(document.getElementById("month-cal-view"), data, {
+      logoSrc: null,
+    });
+    // 網頁上名稱可以點，不能整塊當成一張圖
+    root.removeAttribute("role");
+    root.removeAttribute("aria-label");
+
+    const list = section.querySelector(".month-cal-list");
+    list.before(
+      el("div", { class: "month-cal-head" }, [
+        el("h2", { text: `${m} 月聯動月曆` }),
+        el("p", { text: "時間皆為台灣時間（UTC+8），於各主播頻道開台。" }),
+      ])
+    );
+    if (!events.length) {
+      list.appendChild(el("li", { class: "empty", text: "這個月還沒有排定的聯動。" }));
+    }
+    events.forEach((ev) => {
+      const [, , d] = ev.date.split("-").map(Number);
+      const wd = WEEKDAYS[new Date(y, m - 1, d).getDay()];
+      const platforms = ev.platforms || ["youtube"];
+      const name = ev.nameParts ? ev.nameParts.join(ev.tightName ? "" : " ") : ev.name;
+      const links = ev.links || {};
+      const href = window.CollabCalendar.nameUrl(ev);
+      list.appendChild(
+        el("li", {}, [
+          el("time", { datetime: ev.date, text: `${m}/${d}（${wd}）` }),
+          el("span", {
+            class: "when",
+            text: `${window.CollabCalendar.periodOf(ev)} ${ev.time}`,
+          }),
+          href
+            ? el("a", { class: "who", href, target: "_blank", rel: "noopener", text: name })
+            : el("span", { class: "who", text: name }),
+          el(
+            "span",
+            { class: "where" },
+            platforms.map((p) =>
+              links[p]
+                ? el("a", {
+                    class: "platform " + p,
+                    href: links[p],
+                    target: "_blank",
+                    rel: "noopener",
+                    text: PLATFORM_NAME[p] || p,
+                  })
+                : el("i", { class: "platform " + p, text: PLATFORM_NAME[p] || p })
+            )
+          ),
+        ])
+      );
+    });
+
+    section.hidden = false;
+    return [{ node: section, label: `${m} 月聯動月曆`, level: 1 }];
+  }
+
   /* ---------- 可約時間 ---------- */
 
   function pad(n) {
@@ -407,8 +478,9 @@
     });
   });
 
+  const monthNav = renderMonthCal();
   const collabNav = renderCollabs();
   renderCalendar();
-  navSpies.push(buildPlanToc(), setupSideNav("panel-collabs", collabNav));
+  navSpies.push(buildPlanToc(), setupSideNav("panel-collabs", [...monthNav, ...collabNav]));
   route();
 })();

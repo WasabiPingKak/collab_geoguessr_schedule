@@ -1,0 +1,25 @@
+/* GeoGuessr Vtuber 聯動月曆 — design tokens
+   字體：在 <head> 載入
+   https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Barlow+Condensed:wght@600;700&display=swap */
+
+:root {
+  --cc-ink: #15213B;
+  --cc-ink-hover: #2B3B5E;
+  --cc-ink-muted: #4F5D57;
+  --cc-bg: #F6F8F1;
+  --cc-surface: #FFFFFF;
+  --cc-border: #D9E1CC;
+  --cc-event-bg: #15213B;
+  --cc-accent-soft: #E3EBD3;
+  --cc-on-event: #FFFFFF;
+  --cc-twitch: #9146FF;
+  --cc-youtube: #FF0000;
+
+  --cc-font-body: 'Noto Sans TC', sans-serif;
+  --cc-font-numeric: 'Space Grotesk', sans-serif;
+  --cc-font-time: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+
+  --cc-radius-cell: 16px;
+  --cc-radius-pill: 999px;
+  --cc-grid-gap: 14px;
+}
