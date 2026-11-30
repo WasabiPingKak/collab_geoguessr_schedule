@@ -18,12 +18,8 @@ window.COLLABS = [
     date: "2026-11-28",
     name: "楀楀",
     channel: "https://www.twitch.tv/yuiii995",
-    platform: "twitch",
-    videoId: "2943221957",
-    thumbnail:
-      "https://static-cdn.jtvnw.net/cf_vods/d3vd9lfkzbru3h/2e4fc0faa8d9122f04bb_yuiii995_315757987696_1795870864//thumb/thumb0-640x360.jpg",
-    title:
-      "🅤楀楀🅤 ▸來點不一樣的! Geoguessr 希望我不會3D暈 Ft.山葵冰角 ‖ 歡迎降落~ 如果年底千追會開難聽歌回 ‖ !DC !好U寶",
+    videoId: "W-y7mUxPhE4",
+    title: "🅤楀楀🅤 ▸ Geoguessr 初新者!! 我是誰我在哪? Ft. @PingKak山葵冰角  ‖ #geoguessr",
   },
   {
     date: "2026-11-23",
