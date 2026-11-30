@@ -7,6 +7,25 @@
 // videoId 換成 YouTube 的影片 ID 即可。
 window.COLLABS = [
   {
+    date: "2026-11-29",
+    name: "千眠Somi Ch.",
+    channel: "https://www.youtube.com/@%E5%8D%83%E7%9C%A0Somi",
+    videoId: "kI1lEl6hxfg",
+    title:
+      "【#遊戲連動】GeoGuessr👆你能認出是哪個國家嗎👀 ✧ 千眠Somi ft. PingKak山葵冰角  #台灣vtuber #geoguessrchallenge",
+  },
+  {
+    date: "2026-11-28",
+    name: "楀楀",
+    channel: "https://www.twitch.tv/yuiii995",
+    platform: "twitch",
+    videoId: "2943221957",
+    thumbnail:
+      "https://static-cdn.jtvnw.net/cf_vods/d3vd9lfkzbru3h/2e4fc0faa8d9122f04bb_yuiii995_315757987696_1795870864//thumb/thumb0-640x360.jpg",
+    title:
+      "🅤楀楀🅤 ▸來點不一樣的! Geoguessr 希望我不會3D暈 Ft.山葵冰角 ‖ 歡迎降落~ 如果年底千追會開難聽歌回 ‖ !DC !好U寶",
+  },
+  {
     date: "2026-11-23",
     name: "可樂月月 ColaMoon Ch.",
     channel: "https://www.youtube.com/@colamoonie",
