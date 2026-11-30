@@ -1,0 +1,83 @@
+/* GeoGuessr Vtuber 聯動月曆 — 元件樣式（需先載入 tokens.css） */
+
+.cc-root {
+  width: 1920px;
+  height: 1080px;
+  box-sizing: border-box;
+  padding: 48px 64px 56px;
+  background: var(--cc-bg);
+  font-family: var(--cc-font-body);
+  color: var(--cc-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
+  position: relative;
+}
+.cc-root *, .cc-root *::before, .cc-root *::after { box-sizing: border-box; }
+
+/* 標題列 */
+.cc-header { display: flex; align-items: center; justify-content: space-between; gap: 40px; height: 150px; flex-shrink: 0; }
+.cc-brand { display: flex; align-items: center; gap: 36px; }
+.cc-logo { width: 420px; height: 140px; object-fit: contain; mix-blend-mode: multiply; }
+.cc-titles { display: flex; flex-direction: column; gap: 6px; }
+.cc-eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 4px; color: var(--cc-ink-muted); }
+.cc-title { margin: 0; font-size: 76px; line-height: 1.1; font-weight: 900; color: var(--cc-ink); }
+.cc-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cc-month { font-family: var(--cc-font-numeric); font-size: 56px; font-weight: 700; letter-spacing: 2px; }
+.cc-note { font-size: 24px; font-weight: 700; background: var(--cc-accent-soft); padding: 6px 18px; border-radius: var(--cc-radius-pill); white-space: nowrap; }
+
+/* 星期列 */
+.cc-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--cc-grid-gap); flex-shrink: 0; }
+.cc-weekdays > div { text-align: center; font-size: 26px; font-weight: 900; }
+
+/* 日期格線 */
+.cc-grid { flex-grow: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(var(--cc-rows, 5), minmax(0, 1fr)); gap: var(--cc-grid-gap); }
+
+.cc-day { background: var(--cc-surface); border: 2px solid var(--cc-border); border-radius: var(--cc-radius-cell); padding: 10px 18px; min-width: 0; min-height: 0; }
+.cc-date { font-family: var(--cc-font-numeric); font-size: 30px; font-weight: 700; line-height: 1.2; }
+
+.cc-event { background: var(--cc-event-bg); border-color: var(--cc-event-bg); padding: 10px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; }
+.cc-event .cc-date { color: var(--cc-accent-soft); }
+.cc-event-top, .cc-event-bottom { display: flex; justify-content: space-between; gap: 8px; }
+.cc-event-top { align-items: center; }
+.cc-event-bottom { align-items: flex-end; }
+
+/* 時間：24 小時制，前綴「午／晚」，絕不換行 */
+.cc-time { font-family: var(--cc-font-time); font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--cc-ink); background: var(--cc-accent-soft); padding: 0 12px; border-radius: var(--cc-radius-pill); white-space: nowrap; flex-shrink: 0; }
+
+/* 主播名稱：依語言分段，每段不換行，只在段與段之間換行 */
+.cc-name { display: flex; flex-wrap: wrap; column-gap: 8px; font-size: 24px; font-weight: 900; color: var(--cc-on-event); line-height: 1.2; text-decoration: none; min-width: 0; }
+.cc-name.is-tight { column-gap: 0; }
+.cc-name > span { white-space: nowrap; }
+a.cc-name:hover { color: var(--cc-on-event); text-decoration: underline; }
+
+/* 平台記號 */
+.cc-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.cc-badge { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--cc-radius-pill); flex-shrink: 0; }
+.cc-badges.is-multi .cc-badge { width: 32px; height: 32px; }
+.cc-badge svg { width: 55%; height: 55%; display: block; }
+.cc-badge--twitch { background: var(--cc-twitch); }
+.cc-badge--youtube { background: var(--cc-youtube); }
+
+/* 空白格與圖例 */
+.cc-blank { min-width: 0; }
+.cc-legend { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 8px; min-width: 0; }
+.cc-legend.is-row { flex-direction: row; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+.cc-legend-item { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; color: var(--cc-ink-muted); white-space: nowrap; }
+
+/* 六列的月份：縮小字級與內距，避免溢出 */
+.cc-root.is-6rows .cc-day { padding: 6px 14px; }
+.cc-root.is-6rows .cc-event { padding: 6px 12px; gap: 2px; }
+.cc-root.is-6rows .cc-date { font-size: 26px; }
+.cc-root.is-6rows .cc-time { font-size: 26px; }
+.cc-root.is-6rows .cc-name { font-size: 21px; line-height: 1.15; }
+.cc-root.is-6rows .cc-badge { width: 30px; height: 30px; }
+.cc-root.is-6rows .cc-badges.is-multi .cc-badge { width: 28px; height: 28px; }
+
+/* 直播用縮放外框（可選）：把 1920×1080 等比縮進容器 */
+.cc-stage { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+.cc-stage > .cc-root { transform-origin: top left; position: absolute; top: 0; left: 0; }
+
+/* 六列月份＋雙平台：記號改直排，讓名稱多一點寬度 */
+.cc-root.is-6rows .cc-badges.is-multi { flex-direction: column; gap: 2px; }
