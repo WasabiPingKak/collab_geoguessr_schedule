@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 聯動月曆輸出頁：給 tools/export-calendar.sh 用無頭瀏覽器截成 1920×1080 PNG -->
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Barlow+Condensed:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/collab-calendar/tokens.css" />
+    <link rel="stylesheet" href="../assets/collab-calendar/calendar.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="calendar"></div>
+    <script src="../data/calendar.js"></script>
+    <script src="../assets/collab-calendar/calendar.js"></script>
+    <script>
+      CollabCalendar.render(document.getElementById("calendar"), window.COLLAB_CALENDAR, {
+        logoSrc: "../assets/collab-calendar/logo.png",
+      });
+    </script>
+  </body>
+</html>

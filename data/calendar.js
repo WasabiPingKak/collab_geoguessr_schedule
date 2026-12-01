@@ -13,6 +13,7 @@
 //   tightName  選填，搭配 nameParts，段與段之間不留空白（原名中間沒有空格時用）
 //
 // 排定一場新聯動時，記得到 data/schedule.js 把那個時段改成不可約。
+// 要發社群公告的圖：bash tools/export-calendar.sh → exports/YYYY-MM-collab-calendar.png
 window.COLLAB_CALENDAR = {
   year: 2026,
   month: 12,
