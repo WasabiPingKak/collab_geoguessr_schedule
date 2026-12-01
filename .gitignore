@@ -4,3 +4,6 @@
 /*.html
 !/index.html
 .claude/
+
+# 月曆輸出的圖片
+/exports/
