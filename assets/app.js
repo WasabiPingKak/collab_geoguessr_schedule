@@ -287,6 +287,7 @@
       if (iso === today) dayClass += " today";
 
       const wd = (first + d - 1) % 7;
+      if (wd === 0 || wd === 6) dayClass += " we";
       const head = el("div", { class: "dnum" }, [
         el("span", { text: String(d) }),
         el("small", { text: WEEKDAYS[wd] }),

@@ -106,9 +106,9 @@
     return wrap;
   }
 
-  function renderDay(day, ev) {
+  function renderDay(day, ev, weekend) {
     if (!ev) {
-      var d = el('div', 'cc-day');
+      var d = el('div', 'cc-day' + (weekend ? ' cc-weekend' : ''));
       d.appendChild(el('span', 'cc-date', String(day)));
       return d;
     }
@@ -197,7 +197,9 @@
 
     // 星期列
     var wd = el('div', 'cc-weekdays');
-    WEEKDAYS.forEach(function (w) { wd.appendChild(el('div', null, w)); });
+    WEEKDAYS.forEach(function (w, i) {
+      wd.appendChild(el('div', i === 0 || i === 6 ? 'cc-weekend' : null, w));
+    });
     root.appendChild(wd);
 
     // 日期格：圖例放在月底空格（≥2 格），不夠就放月初空格，再不夠就放到標題列
@@ -213,7 +215,10 @@
     } else {
       for (var i = 0; i < offset; i++) grid.appendChild(el('div', 'cc-blank'));
     }
-    for (var d = 1; d <= days; d++) grid.appendChild(renderDay(d, byDay[d]));
+    for (var d = 1; d <= days; d++) {
+      var dow = (offset + d - 1) % 7;
+      grid.appendChild(renderDay(d, byDay[d], dow === 0 || dow === 6));
+    }
     if (!legendPlaced && trailing >= 2) {
       var tail = renderLegend(events, trailing >= 4);
       tail.style.gridColumn = 'span ' + trailing;

@@ -43,6 +43,19 @@
 .cc-event-top { align-items: center; }
 .cc-event-bottom { align-items: flex-end; }
 
+/* 週六、週日：在日期格後面畫紅色直條當背景，格子本身不變 */
+.cc-weekdays > .cc-weekend { color: var(--cc-weekend); }
+.cc-day.cc-weekend .cc-date { color: var(--cc-weekend); }
+.cc-grid { position: relative; isolation: isolate; --cc-band-pad: calc(var(--cc-grid-gap) / 2); }
+.cc-grid::before, .cc-grid::after {
+  content: ''; position: absolute; z-index: -1;
+  top: calc(var(--cc-band-pad) * -1); bottom: calc(var(--cc-band-pad) * -1);
+  width: calc((100% - 6 * var(--cc-grid-gap)) / 7 + 2 * var(--cc-band-pad));
+  background: var(--cc-weekend-bg); border-radius: calc(var(--cc-radius-cell) + var(--cc-band-pad));
+}
+.cc-grid::before { left: calc(var(--cc-band-pad) * -1); }
+.cc-grid::after { right: calc(var(--cc-band-pad) * -1); }
+
 /* 時間：24 小時制，前綴「午／晚」，絕不換行 */
 .cc-time { font-family: var(--cc-font-time); font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--cc-ink); background: var(--cc-accent-soft); padding: 0 12px; border-radius: var(--cc-radius-pill); white-space: nowrap; flex-shrink: 0; }
 
