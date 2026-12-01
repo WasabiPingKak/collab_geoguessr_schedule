@@ -12,7 +12,6 @@
   'use strict';
 
   var WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
-  var MONTH_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
   var ICONS = {
     twitch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>',
@@ -168,7 +167,6 @@
     var offset = new Date(y, m - 1, 1).getDay();          // 0 = 星期日
     var days = new Date(y, m, 0).getDate();
     var rows = Math.ceil((offset + days) / 7);
-    var trailing = rows * 7 - offset - days;
 
     var root = el('div', 'cc-root' + (rows === 6 ? ' is-6rows' : ''));
     root.style.setProperty('--cc-rows', rows);
@@ -189,7 +187,7 @@
     titles.appendChild(el('h1', 'cc-title', m + ' 月聯動月曆'));
     brand.appendChild(titles);
     var meta = el('div', 'cc-meta');
-    meta.appendChild(el('span', 'cc-month', MONTH_EN[m - 1] + ' ' + y));
+    meta.appendChild(renderLegend(events, true));
     meta.appendChild(el('span', 'cc-note', options.note || '時間皆為台灣時間（UTC+8）'));
     header.appendChild(brand);
     header.appendChild(meta);
@@ -202,30 +200,13 @@
     });
     root.appendChild(wd);
 
-    // 日期格：圖例放在月底空格（≥2 格），不夠就放月初空格，再不夠就放到標題列
+    // 日期格
     var grid = el('div', 'cc-grid');
-    var legendPlaced = false;
-    var legendInLeading = trailing < 2 && offset >= 2;
-
-    if (legendInLeading) {
-      var lead = renderLegend(events, offset >= 4);
-      lead.style.gridColumn = 'span ' + offset;
-      grid.appendChild(lead);
-      legendPlaced = true;
-    } else {
-      for (var i = 0; i < offset; i++) grid.appendChild(el('div', 'cc-blank'));
-    }
+    for (var i = 0; i < offset; i++) grid.appendChild(el('div', 'cc-blank'));
     for (var d = 1; d <= days; d++) {
       var dow = (offset + d - 1) % 7;
       grid.appendChild(renderDay(d, byDay[d], dow === 0 || dow === 6));
     }
-    if (!legendPlaced && trailing >= 2) {
-      var tail = renderLegend(events, trailing >= 4);
-      tail.style.gridColumn = 'span ' + trailing;
-      grid.appendChild(tail);
-      legendPlaced = true;
-    }
-    if (!legendPlaced) meta.appendChild(renderLegend(events, true));
     root.appendChild(grid);
 
     container.innerHTML = '';

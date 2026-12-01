@@ -803,11 +803,6 @@ button.player:focus-visible {
   gap: 6px;
 }
 
-.month-cal .cc-root .cc-month {
-  font-size: 22px;
-  letter-spacing: 1px;
-}
-
 .month-cal .cc-root .cc-note {
   font-size: 12px;
   padding: 3px 10px;
