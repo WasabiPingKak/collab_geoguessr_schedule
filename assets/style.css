@@ -813,8 +813,8 @@ button.player:focus-visible {
   padding: 3px 10px;
 }
 
-.month-cal .cc-root .cc-weekdays {
-  gap: 8px;
+.month-cal .cc-root {
+  --cc-grid-gap: 8px;
 }
 
 .month-cal .cc-root .cc-weekdays > div {
@@ -824,7 +824,6 @@ button.player:focus-visible {
 .month-cal .cc-root .cc-grid {
   grid-template-rows: none;
   grid-auto-rows: minmax(78px, auto);
-  gap: 8px;
 }
 
 .month-cal .cc-root .cc-day {
@@ -1169,6 +1168,37 @@ button.player:focus-visible {
   color: var(--shut);
 }
 
+/* 週六、週日：在格子後面畫紅色直條當背景（含星期標題），格子本身不變 */
+.cal-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.cal-grid::before,
+.cal-grid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -4px;
+  bottom: -4px;
+  width: calc((100% - 6 * 6px) / 7 + 8px);
+  background: #fbe1db;
+  border-radius: 14px;
+}
+
+.cal-grid::before {
+  left: -4px;
+}
+
+.cal-grid::after {
+  right: -4px;
+}
+
+.day.we:not(.past) .dnum span,
+.day.we:not(.past) .dnum small {
+  color: var(--weekend);
+}
+
 /* 已過的日期：斜線底紋、日期劃掉、「已過」標籤 */
 .day.past,
 .swatch-past {
@@ -1338,6 +1368,11 @@ button.player:focus-visible {
   .cal-grid {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .cal-grid::before,
+  .cal-grid::after {
+    display: none;
   }
 
   .wk,
