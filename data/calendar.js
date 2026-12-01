@@ -35,5 +35,20 @@ window.COLLAB_CALENDAR = {
         twitch: "https://www.twitch.tv/crush_freya_",
       },
     },
+    {
+      date: "2026-12-16",
+      time: "15:00",
+      name: "Relive_咲鼠 Sparky",
+      nameParts: ["Relive_咲鼠", "Sparky"],
+      platforms: ["youtube"],
+      links: { youtube: "https://www.youtube.com/@Relive_Sparky" },
+    },
+    {
+      date: "2026-12-22",
+      time: "20:00",
+      name: "HanaSaki ch. 花咲",
+      platforms: ["youtube"],
+      links: { youtube: "https://www.youtube.com/@HanaSakiCh" },
+    },
   ],
 };
