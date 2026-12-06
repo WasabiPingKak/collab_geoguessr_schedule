@@ -7,6 +7,14 @@
 // videoId 換成 YouTube 的影片 ID 即可。
 window.COLLABS = [
   {
+    date: "2026-12-05",
+    name: "Mischeif Ch. 蜜絲雪芙",
+    channel: "https://www.youtube.com/@MischeifFu",
+    videoId: "K4BPd1fasiQ",
+    title:
+      "【#geoguessr 】今天要學習新知識！讓新朋友把我變成地理偵探！@PingKak山葵冰角 💜ℳ𝒾𝓈𝒸𝒽𝑒𝒾𝒻 #雜談#初見歡迎#歡迎降落",
+  },
+  {
     date: "2026-11-29",
     name: "千眠Somi Ch.",
     channel: "https://www.youtube.com/@%E5%8D%83%E7%9C%A0Somi",
