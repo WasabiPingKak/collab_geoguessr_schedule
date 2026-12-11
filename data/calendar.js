@@ -27,16 +27,6 @@ window.COLLAB_CALENDAR = {
       links: { youtube: "https://www.youtube.com/@MischeifFu" },
     },
     {
-      date: "2026-12-11",
-      time: "19:00",
-      name: "芙森芙蕾亞 Ch.",
-      platforms: ["youtube", "twitch"],
-      links: {
-        youtube: "https://www.youtube.com/@%E8%8A%99%E6%A3%AE%E8%8A%99%E8%95%BE%E4%BA%9E",
-        twitch: "https://www.twitch.tv/crush_freya_",
-      },
-    },
-    {
       date: "2026-12-16",
       time: "15:00",
       name: "Relive_咲鼠 Sparky",
