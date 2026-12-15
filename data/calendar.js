@@ -51,5 +51,13 @@ window.COLLAB_CALENDAR = {
       platforms: ["youtube"],
       links: { youtube: "https://www.youtube.com/@HanaSakiCh" },
     },
+    {
+      date: "2026-12-30",
+      time: "21:00",
+      name: "Shigi西奇 ch.",
+      nameParts: ["Shigi西奇", "ch."],
+      platforms: ["youtube"],
+      links: { youtube: "https://www.youtube.com/@shigipuhaha" },
+    },
   ],
 };
