@@ -45,8 +45,8 @@ window.COLLAB_CALENDAR = {
       },
     },
     {
-      date: "2026-12-22",
-      time: "20:00",
+      date: "2026-12-27",
+      time: "17:00",
       name: "HanaSaki ch. 花咲",
       platforms: ["youtube"],
       links: { youtube: "https://www.youtube.com/@HanaSakiCh" },
