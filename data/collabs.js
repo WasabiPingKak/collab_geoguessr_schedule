@@ -7,6 +7,20 @@
 // videoId 換成 YouTube 的影片 ID 即可。
 window.COLLABS = [
   {
+    date: "2026-12-17",
+    name: "芙森芙蕾亞 Ch.",
+    channel: "https://www.youtube.com/@%E8%8A%99%E6%A3%AE%E8%8A%99%E8%95%BE%E4%BA%9E",
+    videoId: "UVO7Sopddcw",
+    title: "ꗯ⸝⸝ 遊戲┆Geoguessr┆酷酷的看圖猜地區 你能猜到多少? ft.山葵冰角 ܤ┆芙森芙蕾亞 ◡̈",
+  },
+  {
+    date: "2026-12-16",
+    name: "Relive_咲鼠 Sparky",
+    channel: "https://www.youtube.com/@Relive_Sparky",
+    videoId: "9jsX_pQXCDw",
+    title: "【#聯動 #GeoGuessr 】從世界的角落找到你 - 《GeoGuessr》 Ft.山葵冰角🐹🌻【咲鼠】#ReLiveProject #台v #初見歡迎",
+  },
+  {
     date: "2026-12-05",
     name: "Mischeif Ch. 蜜絲雪芙",
     channel: "https://www.youtube.com/@MischeifFu",
